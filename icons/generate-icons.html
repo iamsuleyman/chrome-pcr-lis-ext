@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Generate Icons — PCR → LIS</title>
+        <style>
+            body {
+                font-family:
+                    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                    sans-serif;
+                background: #f8fafc;
+                color: #1e293b;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 40px 20px;
+                gap: 32px;
+            }
+            h1 {
+                font-size: 22px;
+                font-weight: 700;
+                color: #1e293b;
+            }
+            p {
+                color: #64748b;
+                font-size: 14px;
+                margin-top: 4px;
+            }
+            .icon-set {
+                display: flex;
+                gap: 40px;
+                align-items: flex-end;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .icon-item {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+            }
+            canvas {
+                border-radius: 12px;
+                box-shadow: 0 2px 12px rgba(37, 99, 235, 0.18);
+            }
+            .label {
+                font-size: 13px;
+                color: #64748b;
+                font-weight: 500;
+            }
+            button {
+                background: #2563eb;
+                color: #fff;
+                border: none;
+                border-radius: 7px;
+                padding: 8px 18px;
+                font-size: 13px;
+                font-weight: 500;
+                cursor: pointer;
+                transition: background 0.15s;
+                font-family: inherit;
+            }
+            button:hover {
+                background: #1d4ed8;
+            }
+            .instructions {
+                background: #fff;
+                border: 1px solid #e2e8f0;
+                border-radius: 10px;
+                padding: 16px 24px;
+                font-size: 13px;
+                color: #475569;
+                max-width: 520px;
+                line-height: 1.6;
+            }
+            .instructions strong {
+                color: #1e293b;
+            }
+            ol {
+                padding-left: 18px;
+                margin-top: 6px;
+            }
+            li {
+                margin-bottom: 3px;
+            }
+        </style>
+    </head>
+    <body>
+        <div>
+            <h1>🧬 PCR → LIS Icon Generator</h1>
+            <p>
+                Generate the required extension icons and save them to the
+                icons/ folder.
+            </p>
+        </div>
+
+        <div class="icon-set">
+            <div class="icon-item">
+                <canvas id="canvas16" width="16" height="16"></canvas>
+                <span class="label">16×16</span>
+                <button onclick="downloadIcon('canvas16', 'icon16.png')">
+                    Download icon16.png
+                </button>
+            </div>
+            <div class="icon-item">
+                <canvas id="canvas48" width="48" height="48"></canvas>
+                <span class="label">48×48</span>
+                <button onclick="downloadIcon('canvas48', 'icon48.png')">
+                    Download icon48.png
+                </button>
+            </div>
+            <div class="icon-item">
+                <canvas id="canvas128" width="128" height="128"></canvas>
+                <span class="label">128×128</span>
+                <button onclick="downloadIcon('canvas128', 'icon128.png')">
+                    Download icon128.png
+                </button>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <strong>Installation steps:</strong>
+            <ol>
+                <li>Click each "Download" button above</li>
+                <li>
+                    Move the downloaded files into the
+                    <strong>icons/</strong> folder of the extension
+                </li>
+                <li>
+                    The files must be named exactly:
+                    <strong>icon16.png</strong>, <strong>icon48.png</strong>,
+                    <strong>icon128.png</strong>
+                </li>
+            </ol>
+        </div>
+
+        <script>
+            /**
+             * Draw a DNA double helix / lab flask icon on a canvas.
+             * Design: blue (#2563eb) background, white icon
+             */
+            function drawIcon(canvas) {
+                const s = canvas.width;
+                const ctx = canvas.getContext("2d");
+
+                // Background: blue with rounded corners (simulate with arc-rect path)
+                const radius = s * 0.18;
+                ctx.beginPath();
+                ctx.moveTo(radius, 0);
+                ctx.lineTo(s - radius, 0);
+                ctx.quadraticCurveTo(s, 0, s, radius);
+                ctx.lineTo(s, s - radius);
+                ctx.quadraticCurveTo(s, s, s - radius, s);
+                ctx.lineTo(radius, s);
+                ctx.quadraticCurveTo(0, s, 0, s - radius);
+                ctx.lineTo(0, radius);
+                ctx.quadraticCurveTo(0, 0, radius, 0);
+                ctx.closePath();
+                ctx.fillStyle = "#2563eb";
+                ctx.fill();
+
+                // Draw a simple DNA helix icon in white
+                ctx.strokeStyle = "#ffffff";
+                ctx.fillStyle = "#ffffff";
+                ctx.lineWidth = Math.max(1, s * 0.06);
+                ctx.lineCap = "round";
+
+                const cx = s / 2;
+                const padX = s * 0.22;
+                const padY = s * 0.15;
+                const w = s - padX * 2; // horizontal drawing area
+                const h = s - padY * 2; // vertical drawing area
+
+                // Draw two sinusoidal strands (top strand and bottom strand, offset by half period)
+                const steps = 40;
+                const amplitude = h * 0.18;
+                const midY = s / 2;
+
+                // Strand 1 (top) — sine wave
+                ctx.beginPath();
+                for (let i = 0; i <= steps; i++) {
+                    const t = i / steps;
+                    const x = padX + t * w;
+                    const y =
+                        midY -
+                        amplitude -
+                        Math.sin(t * Math.PI * 2.5) * amplitude;
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+
+                // Strand 2 (bottom) — sine wave offset by π
+                ctx.beginPath();
+                for (let i = 0; i <= steps; i++) {
+                    const t = i / steps;
+                    const x = padX + t * w;
+                    const y =
+                        midY +
+                        amplitude +
+                        Math.sin(t * Math.PI * 2.5) * amplitude;
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+
+                // Draw cross-rungs (base pairs) at regular intervals where strands are closest
+                const rungCount = 5;
+                ctx.lineWidth = Math.max(1, s * 0.04);
+
+                for (let r = 0; r < rungCount; r++) {
+                    // Find t where sin(t * 2.5π) ≈ 0 (strands close together)
+                    // That's at t = 0, 0.4, 0.8 etc. for the given frequency
+                    const t = (r / (rungCount - 1)) * 1.0; // space evenly across
+                    const x = padX + t * w;
+                    const y1 =
+                        midY -
+                        amplitude -
+                        Math.sin(t * Math.PI * 2.5) * amplitude;
+                    const y2 =
+                        midY +
+                        amplitude +
+                        Math.sin(t * Math.PI * 2.5) * amplitude;
+
+                    ctx.beginPath();
+                    ctx.moveTo(x, y1);
+                    ctx.lineTo(x, y2);
+                    ctx.stroke();
+
+                    // Small circles at rung ends for larger icons
+                    if (s >= 48) {
+                        const dotR = Math.max(1.5, s * 0.035);
+                        ctx.beginPath();
+                        ctx.arc(x, y1, dotR, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.beginPath();
+                        ctx.arc(x, y2, dotR, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+            }
+
+            function downloadIcon(canvasId, filename) {
+                const canvas = document.getElementById(canvasId);
+                const link = document.createElement("a");
+                link.download = filename;
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+            }
+
+            // Auto-generate all icons on load
+            window.addEventListener("load", function () {
+                ["canvas16", "canvas48", "canvas128"].forEach(function (id) {
+                    const canvas = document.getElementById(id);
+                    if (canvas) drawIcon(canvas);
+                });
+            });
+        </script>
+    </body>
+</html>

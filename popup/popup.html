@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>PCR → LIS Form Filler</title>
+        <link rel="stylesheet" href="popup.css" />
+    </head>
+    <body>
+        <!-- Header -->
+        <header class="header">
+            <div class="header-logo">
+                <span class="header-icon">🧬</span>
+                <span class="header-title">PCR → LIS</span>
+            </div>
+            <div class="header-subtitle">Form Filler</div>
+        </header>
+
+        <!-- View: Upload -->
+        <div id="view-upload" class="view">
+            <div id="drop-zone" class="drop-zone">
+                <div class="drop-zone-icon">📂</div>
+                <div class="drop-zone-text">
+                    Drag &amp; drop PCR XML file here
+                </div>
+                <div class="drop-zone-subtext">or</div>
+                <label class="btn btn-primary" for="file-input"
+                    >Choose XML File</label
+                >
+                <input
+                    type="file"
+                    id="file-input"
+                    accept=".xml"
+                    style="display: none"
+                />
+            </div>
+            <div
+                id="upload-error"
+                class="status-error"
+                style="display: none"
+            ></div>
+        </div>
+
+        <!-- View: Patient List -->
+        <div id="view-patients" class="view" style="display: none">
+            <div class="file-info">
+                <div class="file-info-inner">
+                    <span class="file-icon">📄</span>
+                    <span id="file-name" class="file-name">filename.xml</span>
+                </div>
+                <button id="btn-reset" class="btn btn-ghost btn-sm">
+                    ✕ Reset
+                </button>
+            </div>
+            <div class="section-label">Select a patient to fill form:</div>
+            <div id="patient-list" class="patient-list"></div>
+            <div class="footer-actions">
+                <button id="btn-scan-patients" class="btn btn-secondary btn-sm">
+                    🔍 Scan Page
+                </button>
+            </div>
+            <div
+                id="scan-result-patients"
+                class="scan-result"
+                style="display: none"
+            ></div>
+        </div>
+
+        <!-- View: Patient Detail -->
+        <div id="view-patient" class="view" style="display: none">
+            <div class="patient-header">
+                <button id="btn-back" class="btn btn-ghost btn-sm">
+                    ← Back
+                </button>
+                <div class="patient-info">
+                    <div id="patient-name" class="patient-name"></div>
+                    <div id="patient-protocol" class="patient-protocol"></div>
+                </div>
+            </div>
+
+            <div class="options-row">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="include-service" />
+                    <span>Include service tests</span>
+                </label>
+            </div>
+
+            <div class="section-label">
+                Tests <span id="test-count" class="badge"></span>
+            </div>
+            <div id="test-list" class="test-list"></div>
+
+            <div class="action-row">
+                <button id="btn-fill" class="btn btn-primary">
+                    ▶ Fill Form
+                </button>
+                <button id="btn-scan" class="btn btn-secondary">🔍 Scan</button>
+                <button id="btn-mapping" class="btn btn-ghost">
+                    ⚙ Mapping
+                </button>
+            </div>
+
+            <div
+                id="status-area"
+                class="status-area"
+                style="display: none"
+            ></div>
+            <div
+                id="scan-result"
+                class="scan-result"
+                style="display: none"
+            ></div>
+        </div>
+
+        <script src="../lib/xml-parser.js"></script>
+        <script src="../lib/test-matcher.js"></script>
+        <script src="popup.js"></script>
+    </body>
+</html>

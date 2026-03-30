@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Test Name Mapping — PCR → LIS</title>
+        <link rel="stylesheet" href="mapping.css" />
+    </head>
+    <body>
+        <div class="page">
+            <header class="page-header">
+                <div class="header-left">
+                    <div class="header-logo">🧬 PCR → LIS</div>
+                    <h1 class="header-title">Test Name Mapping</h1>
+                    <p class="header-subtitle">
+                        Configure aliases when XML test names don't match LIS
+                        test names
+                    </p>
+                </div>
+                <div class="header-actions">
+                    <button id="btn-export" class="btn btn-secondary">
+                        ⬇ Export JSON
+                    </button>
+                    <label class="btn btn-secondary" for="import-file"
+                        >⬆ Import JSON</label
+                    >
+                    <input
+                        type="file"
+                        id="import-file"
+                        accept=".json"
+                        style="display: none"
+                    />
+                </div>
+            </header>
+
+            <main class="main-content">
+                <div class="table-toolbar">
+                    <div class="toolbar-left">
+                        <span id="alias-count" class="badge">0 aliases</span>
+                    </div>
+                    <button id="btn-add" class="btn btn-primary">
+                        + Add Alias
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="alias-table" id="alias-table">
+                        <thead>
+                            <tr>
+                                <th class="col-xml">XML Test Name</th>
+                                <th class="col-LIS">LIS Test Name</th>
+                                <th class="col-actions">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="alias-tbody">
+                            <!-- Rows inserted by JS -->
+                        </tbody>
+                    </table>
+                    <div
+                        id="empty-state"
+                        class="empty-state"
+                        style="display: none"
+                    >
+                        <div class="empty-icon">🗂</div>
+                        <div class="empty-text">No aliases configured yet</div>
+                        <div class="empty-sub">
+                            Click "+ Add Alias" to map an XML test name to a LIS
+                            test name
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    id="save-indicator"
+                    class="save-indicator"
+                    style="display: none"
+                >
+                    ✓ Saved
+                </div>
+            </main>
+        </div>
+
+        <script src="mapping.js"></script>
+    </body>
+</html>

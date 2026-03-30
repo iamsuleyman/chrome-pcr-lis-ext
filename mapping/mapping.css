@@ -1,0 +1,300 @@
+/* mapping.css — Test Name Mapping page */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    background: #f8fafc;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+.page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 0 40px 0;
+}
+
+/* ---- Header ---- */
+.page-header {
+    background: #1e293b;
+    color: #fff;
+    padding: 20px 28px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.header-logo {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.header-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.header-subtitle {
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.4;
+    max-width: 420px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 4px;
+    flex-shrink: 0;
+}
+
+/* ---- Main ---- */
+.main-content {
+    padding: 24px 28px;
+}
+
+/* ---- Toolbar ---- */
+.table-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ---- Table ---- */
+.table-wrapper {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.alias-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.alias-table thead tr {
+    background: #f1f5f9;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.alias-table th {
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+}
+
+.col-xml {
+    width: 35%;
+}
+.col-LIS {
+    width: 45%;
+}
+.col-actions {
+    width: 20%;
+}
+
+.alias-table tbody tr {
+    border-bottom: 1px solid #f1f5f9;
+    transition: background 0.1s;
+}
+
+.alias-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.alias-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.alias-table tbody tr.editing {
+    background: #eff6ff;
+}
+
+.alias-table td {
+    padding: 8px 14px;
+    vertical-align: middle;
+}
+
+/* ---- Cell content ---- */
+.cell-text {
+    font-size: 13px;
+    color: #334155;
+    word-break: break-word;
+}
+
+.cell-input {
+    width: 100%;
+    padding: 6px 9px;
+    border: 1px solid #93c5fd;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #1e293b;
+    outline: none;
+    background: #fff;
+    font-family: inherit;
+    transition:
+        border-color 0.15s,
+        box-shadow 0.15s;
+}
+
+.cell-input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.12);
+}
+
+/* ---- Row actions ---- */
+.row-actions {
+    display: flex;
+    gap: 6px;
+}
+
+/* ---- Buttons ---- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 16px;
+    transition:
+        background 0.15s,
+        opacity 0.15s;
+    white-space: nowrap;
+    text-decoration: none;
+    font-family: inherit;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: #2563eb;
+    color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+.btn-secondary {
+    background: #e2e8f0;
+    color: #334155;
+}
+.btn-secondary:hover:not(:disabled) {
+    background: #cbd5e1;
+}
+
+.btn-ghost {
+    background: transparent;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+}
+.btn-ghost:hover:not(:disabled) {
+    background: #f1f5f9;
+}
+
+.btn-danger {
+    background: transparent;
+    color: #dc2626;
+    border: 1px solid #fca5a5;
+}
+.btn-danger:hover:not(:disabled) {
+    background: #fef2f2;
+}
+
+.btn-sm {
+    font-size: 12px;
+    padding: 5px 10px;
+}
+
+.btn-icon {
+    padding: 5px 8px;
+    font-size: 14px;
+}
+
+/* ---- Badge ---- */
+.badge {
+    background: #e2e8f0;
+    color: #475569;
+    border-radius: 10px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ---- Empty state ---- */
+.empty-state {
+    padding: 48px 20px;
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.empty-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 6px;
+}
+
+.empty-sub {
+    font-size: 13px;
+    color: #94a3b8;
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+/* ---- Save indicator ---- */
+.save-indicator {
+    margin-top: 12px;
+    text-align: right;
+    font-size: 12px;
+    color: #16a34a;
+    font-weight: 500;
+    animation: fadeOut 2s ease-in-out forwards;
+}
+
+@keyframes fadeOut {
+    0% {
+        opacity: 1;
+    }
+    60% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
